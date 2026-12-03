@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **pki_glaccount_id** | **int** | The unique ID of the Glaccount | 
 **i_glaccount_code** | **int** | The Code of the Glaccount | 
 **s_glaccount_description_x** | **str** | The Description for the Glaccount in the language of the requester | 
+**e_glaccount_containertype** | [**FieldEGlaccountContainertype**](FieldEGlaccountContainertype.md) |  | 
 **b_glaccount_isactive** | **bool** | Whether the Glaccount is active or not | 
 
 ## Example

@@ -1690,6 +1690,7 @@ docs/FieldEEzsigntemplatesignatureType.md
 docs/FieldEEzsigntemplatesignaturepaymentdetailTaxable.md
 docs/FieldEEzsigntemplatesignerMapping.md
 docs/FieldEEzsigntemplatesignerRole.md
+docs/FieldEGlaccountContainertype.md
 docs/FieldEInscriptionRemunerationinscriptorsellertype.md
 docs/FieldEInscriptionRemunerationreferencetype.md
 docs/FieldEInscriptionRemunerationtotaltype.md
@@ -4482,6 +4483,7 @@ eZmaxApi/models/field_e_ezsigntemplatesignature_type.py
 eZmaxApi/models/field_e_ezsigntemplatesignaturepaymentdetail_taxable.py
 eZmaxApi/models/field_e_ezsigntemplatesigner_mapping.py
 eZmaxApi/models/field_e_ezsigntemplatesigner_role.py
+eZmaxApi/models/field_e_glaccount_containertype.py
 eZmaxApi/models/field_e_inscription_remunerationinscriptorsellertype.py
 eZmaxApi/models/field_e_inscription_remunerationreferencetype.py
 eZmaxApi/models/field_e_inscription_remunerationtotaltype.py
