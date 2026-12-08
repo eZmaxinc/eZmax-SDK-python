@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from eZmaxApi.models.field_e_ezsignfoldertype_disposal import FieldEEzsignfoldertypeDisposal
 from eZmaxApi.models.field_e_ezsignfoldertype_documentmerge import FieldEEzsignfoldertypeDocumentmerge
 from typing import Optional, Set
 from typing_extensions import Self
@@ -48,7 +49,8 @@ class CustomEzsignfoldertypeResponse(BaseModel):
     i_ezsignfoldertype_fontsizeannotation: Optional[Annotated[int, Field(le=255, strict=True, ge=1)]] = Field(default=None, description="Font size for annotations", alias="iEzsignfoldertypeFontsizeannotation", json_schema_extra={"examples": [10]})
     i_ezsignfoldertype_fontsizeformfield: Optional[Annotated[int, Field(le=255, strict=True, ge=1)]] = Field(default=None, description="Font size for form fields", alias="iEzsignfoldertypeFontsizeformfield", json_schema_extra={"examples": [12]})
     e_ezsignfoldertype_documentmerge: Optional[FieldEEzsignfoldertypeDocumentmerge] = Field(default=FieldEEzsignfoldertypeDocumentmerge.NO, alias="eEzsignfoldertypeDocumentmerge")
-    __properties: ClassVar[List[str]] = ["pkiEzsignfoldertypeID", "fkiFontIDAnnotation", "fkiFontIDFormfield", "fkiFontIDSignature", "sEzsignfoldertypeNameX", "bEzsignfoldertypeSendproofezsignsigner", "bEzsignfoldertypeAllowdownloadattachmentezsignsigner", "bEzsignfoldertypeAllowdownloadproofezsignsigner", "bEzsignfoldertypeAutomaticsignature", "bEzsignfoldertypeDelegate", "bEzsignfoldertypeDiscussion", "bEzsignfoldertypeReassignezsignsigner", "bEzsignfoldertypeReassignuser", "bEzsignfoldertypeReassigngroup", "iEzsignfoldertypeDeadlinedays", "iEzsignfoldertypeFontsizeannotation", "iEzsignfoldertypeFontsizeformfield", "eEzsignfoldertypeDocumentmerge"]
+    e_ezsignfoldertype_disposal: Optional[FieldEEzsignfoldertypeDisposal] = Field(default=None, alias="eEzsignfoldertypeDisposal")
+    __properties: ClassVar[List[str]] = ["pkiEzsignfoldertypeID", "fkiFontIDAnnotation", "fkiFontIDFormfield", "fkiFontIDSignature", "sEzsignfoldertypeNameX", "bEzsignfoldertypeSendproofezsignsigner", "bEzsignfoldertypeAllowdownloadattachmentezsignsigner", "bEzsignfoldertypeAllowdownloadproofezsignsigner", "bEzsignfoldertypeAutomaticsignature", "bEzsignfoldertypeDelegate", "bEzsignfoldertypeDiscussion", "bEzsignfoldertypeReassignezsignsigner", "bEzsignfoldertypeReassignuser", "bEzsignfoldertypeReassigngroup", "iEzsignfoldertypeDeadlinedays", "iEzsignfoldertypeFontsizeannotation", "iEzsignfoldertypeFontsizeformfield", "eEzsignfoldertypeDocumentmerge", "eEzsignfoldertypeDisposal"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -118,7 +120,8 @@ class CustomEzsignfoldertypeResponse(BaseModel):
             "iEzsignfoldertypeDeadlinedays": obj.get("iEzsignfoldertypeDeadlinedays"),
             "iEzsignfoldertypeFontsizeannotation": obj.get("iEzsignfoldertypeFontsizeannotation"),
             "iEzsignfoldertypeFontsizeformfield": obj.get("iEzsignfoldertypeFontsizeformfield"),
-            "eEzsignfoldertypeDocumentmerge": obj.get("eEzsignfoldertypeDocumentmerge") if obj.get("eEzsignfoldertypeDocumentmerge") is not None else FieldEEzsignfoldertypeDocumentmerge.NO
+            "eEzsignfoldertypeDocumentmerge": obj.get("eEzsignfoldertypeDocumentmerge") if obj.get("eEzsignfoldertypeDocumentmerge") is not None else FieldEEzsignfoldertypeDocumentmerge.NO,
+            "eEzsignfoldertypeDisposal": obj.get("eEzsignfoldertypeDisposal")
         })
         return _obj
 

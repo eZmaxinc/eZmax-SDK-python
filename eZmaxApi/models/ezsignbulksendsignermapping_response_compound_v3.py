@@ -33,9 +33,11 @@ class EzsignbulksendsignermappingResponseCompoundV3(BaseModel):
     pki_ezsignbulksendsignermapping_id: Annotated[int, Field(strict=True, ge=0)] = Field(description="The unique ID of the Ezsignbulksendsignermapping", alias="pkiEzsignbulksendsignermappingID", json_schema_extra={"examples": [57]})
     fki_ezsignbulksend_id: Annotated[int, Field(strict=True, ge=0)] = Field(description="The unique ID of the Ezsignbulksend", alias="fkiEzsignbulksendID", json_schema_extra={"examples": [8]})
     fki_user_id: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The unique ID of the User", alias="fkiUserID", json_schema_extra={"examples": [70]})
+    s_user_lastname: Optional[StrictStr] = Field(default=None, description="The last name of the user", alias="sUserLastname", json_schema_extra={"examples": ["Doe"]})
+    s_user_firstname: Optional[StrictStr] = Field(default=None, description="The first name of the user", alias="sUserFirstname", json_schema_extra={"examples": ["John"]})
     e_ezsignbulksendsignermapping_role: Optional[FieldEEzsignbulksendsignermappingRole] = Field(default=None, alias="eEzsignbulksendsignermappingRole")
     s_ezsignbulksendsignermapping_description: StrictStr = Field(description="The description of the Ezsignbulksendsignermapping", alias="sEzsignbulksendsignermappingDescription", json_schema_extra={"examples": ["Supervisor"]})
-    __properties: ClassVar[List[str]] = ["pkiEzsignbulksendsignermappingID", "fkiEzsignbulksendID", "fkiUserID", "eEzsignbulksendsignermappingRole", "sEzsignbulksendsignermappingDescription"]
+    __properties: ClassVar[List[str]] = ["pkiEzsignbulksendsignermappingID", "fkiEzsignbulksendID", "fkiUserID", "sUserLastname", "sUserFirstname", "eEzsignbulksendsignermappingRole", "sEzsignbulksendsignermappingDescription"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +93,8 @@ class EzsignbulksendsignermappingResponseCompoundV3(BaseModel):
             "pkiEzsignbulksendsignermappingID": obj.get("pkiEzsignbulksendsignermappingID"),
             "fkiEzsignbulksendID": obj.get("fkiEzsignbulksendID"),
             "fkiUserID": obj.get("fkiUserID"),
+            "sUserLastname": obj.get("sUserLastname"),
+            "sUserFirstname": obj.get("sUserFirstname"),
             "eEzsignbulksendsignermappingRole": obj.get("eEzsignbulksendsignermappingRole"),
             "sEzsignbulksendsignermappingDescription": obj.get("sEzsignbulksendsignermappingDescription")
         })
